@@ -1,25 +1,21 @@
-<![CDATA[name: RunPodTerminal
+<![name: RunPodTerminal
 options:
   bundleIdPrefix: com.sorasak
   deploymentTarget:
-    iOS: 16.0
+    iOS: "16.0"
 targets:
   RunPodTerminal:
     type: application
     platform: iOS
     sources:
-      - path: Sources/
-        name: Sources
+      - RunPodTerminalApp.swift
+      - ContentView.swift
+      - TerminalViewModel.swift
     settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.sorasak.runpodterminal
-      GENERATE_INFOPLIST_FILE: NO
-      CODE_SIGNING_ALLOWED: NO
-      CODE_SIGNING_REQUIRED: NO
-      CODE_SIGN_IDENTITY: ""
-    info:
-      path: Info.plist
-      properties:
-        CFBundleDisplayName: AI Terminal
-        UILaunchScreen: {}
-        NSAppTransportSecurity:
-          NSAllowsArbitraryLoads: true]]>
+      base:
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.sorasak.runpodterminal
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
