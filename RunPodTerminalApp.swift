@@ -1,4 +1,3 @@
-<![CDATA[""" 
 import SwiftUI
 
 @main
@@ -9,4 +8,4 @@ struct RunPodTerminalApp: App {
                 .preferredColorScheme(.dark)
         }
     }
-}]]>
+}

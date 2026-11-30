@@ -1,4 +1,4 @@
-<![name: RunPodTerminal
+name: RunPodTerminal
 options:
   bundleIdPrefix: com.sorasak
   deploymentTarget:
@@ -13,6 +13,7 @@ targets:
       - TerminalViewModel.swift
     settings:
       base:
+        SWIFT_VERSION: "5.0"
         INFOPLIST_FILE: Info.plist
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_BUNDLE_IDENTIFIER: com.sorasak.runpodterminal
