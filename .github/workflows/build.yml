@@ -5,16 +5,25 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    jobs:
-  build:
     runs-on: macos-14
-
     steps:
       - uses: actions/checkout@v4
       - name: Generate Xcode Project
-        run: brew install xcodegen && xcodegen generate
+        run: |
+          brew install xcodegen
+          xcodegen generate
       - name: Build App
-        run: xcodebuild -project RunPodTerminal.xcodeproj -scheme RunPodTerminal -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+        run: |
+          xcodebuild -project RunPodTerminal.xcodeproj \
+            -scheme RunPodTerminal \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
       - name: Package IPA
         run: |
           mkdir -p Payload
